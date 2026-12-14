@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Meme Game</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>🚂 TRAIN MEME CHALLENGE 💀</h1>
+        <p>Guess the word before the train reaches the tunnel!</p>
+    </header>
+
+    <main class="game-container">
+
+        <section class="scene">
+            <div class="tunnel">🚇</div>
+            <div class="train" id="train">🚂</div>
+            <div class="railway">════════════════════</div>
+        </section>
+
+        <section class="game-info">
+            <h2>Guess the word!</h2>
+
+            <div id="word" class="word">_ _ _ _ _</div>
+
+            <p id="mistakes">Wrong guesses: 0 / 6</p>
+
+            <div id="keyboard" class="keyboard"></div>
+
+            <h2 id="message">Ready? Let's play!</h2>
+
+            <button id="newGame">NEW GAME</button>
+            <button id="muteButton">🔊 SOUND ON</button>
+        </section>
+
+        <div id="memeOverlay" class="overlay hidden">
+            <div class="meme-card">
+                <h1 id="memeTitle">YOU GOT MEMED 💀</h1>
+                <p id="memeText">The train has a surprise for you!</p>
+                <button onclick="startGame()">PLAY AGAIN</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
