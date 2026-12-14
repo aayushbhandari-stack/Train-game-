@@ -17,26 +17,42 @@
 
     <main class="game-container">
 
-        <section class="scene">
-            <div class="tunnel">🚇</div>
-            <div class="train" id="train">🚂</div>
-            <div class="railway">════════════════════</div>
-        </section>
+        
 
-        <section class="game-info">
-            <h2>Guess the word!</h2>
+<section class="game-info">
 
-            <div id="word" class="word">_ _ _ _ _</div>
+    <h2>🚂 Guess the Secret Word!</h2>
 
-            <p id="mistakes">Wrong guesses: 0 / 6</p>
+    <div class="question-box">
+        <h3>💡 Your Question</h3>
+        <p id="hint">Your clue will appear here!</p>
+    </div>
 
-            <div id="keyboard" class="keyboard"></div>
+    <div class="answer-box">
+        <h3>Your Answer</h3>
+        <div id="word" class="word">
+            _ _ _ _ _
+        </div>
+    </div>
 
-            <h2 id="message">Ready? Let's play!</h2>
+    <div class="timer-box">
+        ⏱️ TIME REMAINING
+        <div id="timer">02:00</div>
+    </div>
 
-            <button id="newGame">NEW GAME</button>
-            <button id="muteButton">🔊 SOUND ON</button>
-        </section>
+    <p id="mistakes">Wrong guesses: 0</p>
+
+    <h3>Choose a Letter</h3>
+    <div id="keyboard" class="keyboard"></div>
+
+    <h2 id="message">Let's Play!</h2>
+
+    <button id="newGame">NEW GAME</button>
+    <button id="muteButton">🔊 SOUND ON</button>
+
+</section>
+
+
 
         <div id="memeOverlay" class="overlay hidden">
             <div class="meme-card">

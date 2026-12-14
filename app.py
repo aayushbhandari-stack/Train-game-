@@ -1,21 +1,21 @@
 
 from flask import Flask, render_template, request, jsonify, session
 import random
-
+import time
 app = Flask(__name__)
 app.secret_key = "change-this-to-a-random-secret"
 
 WORDS = [
-    "TRAIN",
-    "TUNNEL",
-    "RAILWAY",
-    "MEME",
-    "LOCOMOTIVE",
-    "STATION",
-    "JOURNEY"
+    {"word": "TRAIN", "hint": "A vehicle that runs on railway tracks."},
+    {"word": "TUNNEL", "hint": "A passage built through a mountain."},
+    {"word": "RAILWAY", "hint": "A system of tracks used by trains."},
+    {"word": "STATION", "hint": "A place where passengers board trains."},
+    {"word": "ENGINE", "hint": "The part that powers a train."},
+    {"word": "TICKET", "hint": "You need this to travel by train."},
+    {"word": "JOURNEY", "hint": "Another word for a trip."}
 ]
-
 MAX_MISTAKES = 6
+GAME_DURATION = 120  # 2 minutes
 
 
 def game_data():
@@ -23,6 +23,17 @@ def game_data():
     guessed = session.get("guessed", [])
     mistakes = session.get("mistakes", 0)
     status = session.get("status", "playing")
+    # "hint": session.get("hint", "")
+
+    start_time = session.get("start_time", time.time())
+
+    elapsed = time.time() - start_time
+    remaining = max(0, GAME_DURATION - elapsed)
+
+    # Time expires
+    if remaining <= 0 and status == "playing":
+        status = "lost"
+        session["status"] = "lost"
 
     masked = " ".join(
         letter if letter in guessed else "_"
@@ -34,9 +45,12 @@ def game_data():
         "guessed": guessed,
         "mistakes": mistakes,
         "max_mistakes": MAX_MISTAKES,
-        "train_progress": mistakes / MAX_MISTAKES,
-        "status": status
+        "train_progress": min(1, elapsed / GAME_DURATION),
+        "time_left": int(remaining),
+        "status": status,
+        "answer": word if status != "playing" else None
     }
+
 
 
 @app.route("/")
@@ -46,10 +60,13 @@ def home():
 
 @app.route("/api/new-game", methods=["POST"])
 def new_game():
-    session["word"] = random.choice(WORDS)
+    selected = random.choice(WORDS)
+    session["word"] = selected["word"]
+    session["hint"] = selected["hint"]
     session["guessed"] = []
     session["mistakes"] = 0
     session["status"] = "playing"
+    session["start_time"] = time.time()
 
     return jsonify(game_data())
 
