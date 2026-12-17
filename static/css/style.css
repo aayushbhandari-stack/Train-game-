@@ -1,4 +1,47 @@
+/* TIMER AT TOP RIGHT CORNER */
+.timer-container {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    z-index: 9999;
 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background: #1e344f;
+    border: 2px solid #ffca35;
+    border-radius: 12px;
+
+    padding: 10px 18px;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.timer-container span {
+    color: #ffca35;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.timer-container strong {
+    color: white;
+    font-size: 27px;
+    margin-top: 4px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    .timer-container {
+        top: 8px;
+        right: 8px;
+        padding: 7px 10px;
+    }
+
+    .timer-container strong {
+        font-size: 20px;
+    }
+}
 * {
     margin: 0;
     padding: 0;
@@ -279,5 +322,260 @@ button:hover {
     letter-spacing: 8px;
     margin-top: 15px;
     overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   TRAIN AND RAILWAY SCENE
+============================== */
+
+.railway-scene {
+    position: relative;
+    width: 100%;
+    height: 290px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 15px;
+    background: linear-gradient(
+        to bottom,
+        #101d39,
+        #294866 65%,
+        #172b2d
+    );
+}
+
+/* Moon */
+.moon {
+    position: absolute;
+    top: 25px;
+    left: 8%;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff0c5;
+    box-shadow: 0 0 25px #fff0c5;
+}
+
+/* Mountains */
+.mountain {
+    position: absolute;
+    bottom: 85px;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 125px solid #142d43;
+}
+
+.mountain-one {
+    left: 20%;
+}
+
+.mountain-two {
+    left: 48%;
+    border-bottom-color: #1d3b53;
+}
+
+/* Trees */
+.trees {
+    position: absolute;
+    left: 2%;
+    bottom: 100px;
+    font-size: 38px;
+}
+
+/* Tunnel */
+.tunnel {
+    position: absolute;
+    right: 4%;
+    bottom: 65px;
+    width: 165px;
+    height: 145px;
+    z-index: 3;
+}
+
+.tunnel-entrance {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 13px solid #8290a1;
+    border-bottom: none;
+    border-radius: 100px 100px 0 0;
+    background: radial-gradient(
+        circle at center,
+        #55341b,
+        #08090d 70%
+    );
+    box-shadow: inset 0 0 25px #000;
+}
+
+.tunnel-entrance span {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 12px;
+    background: #eac17d;
+    color: #171717;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.tunnel-light {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffc45c;
+    box-shadow: 0 0 15px 7px #ff9e36;
+}
+
+/* Railway ground */
+.railway-track {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 75px;
+
+    z-index: 4;
+    background: #45484b;
+    overflow: hidden;
+}
+
+/* Wooden sleepers */
+.track-sleepers {
+    position: absolute;
+    inset: 5px 0 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0 22px,
+        #684b34 22px 40px,
+        transparent 40px 48px
+    );
+}
+
+/* Metal rails */
+.track-rail {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 7px;
+    background: linear-gradient(
+        to bottom,
+        #e4e7e8,
+        #747f89,
+        #303943
+    );
+    box-shadow: 0 2px 4px #111;
+}
+
+.rail-one {
+    top: 10px;
+}
+
+.rail-two {
+    bottom: 8px;
+}
+
+/* Train position */
+.train-container {
+    position: absolute;
+    left: 2%;
+    bottom: 55px;
+    width: 58%;
+    max-width: 620px;
+    min-width: 300px;
+    z-index: 5;
+    transition: left 1s ease-in-out;
+    animation: trainMovement .4s ease-in-out infinite alternate;
+}
+
+.train-svg {
+    width: 100%;
+    display: block;
+
+    /* Turn locomotive toward the right */
+    transform: scaleX(-1);
+    transform-origin: center;
+}
+
+@keyframes trainMovement {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-2px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .railway-scene {
+        height: 220px;
+    }
+
+    .train-container {
+        width: 70%;
+        min-width: 250px;
+        bottom: 48px;
+    }
+
+    .tunnel {
+        width: 105px;
+        height: 105px;
+        right: 2%;
+        bottom: 55px;
+    }
+
+    .mountain {
+        transform: scale(.65);
+        transform-origin: bottom;
+    }
+
+    .trees {
+        font-size: 25px;
+    }
+}
+/* WORD GUESSING BLANKS */
+
+.word-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 25px auto;
+    flex-wrap: wrap;
+}
+
+.letter-slot {
+    width: 42px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-bottom: 4px solid #050505;
+
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+    .letter-slot {
+        width: 30px;
+        height: 45px;
+        font-size: 23px;
+    }
+
+    .word-display {
+        gap: 8px;
+    }
 }
 

@@ -16,41 +16,105 @@
     </header>
 
     <main class="game-container">
-
+    <!-- TOP RIGHT COUNTDOWN TIMER -->
+<div class="timer-container">
+    <span>⏱ TIME LEFT</span>
+    <strong id="timer">00:20</strong>
+</div>
         
+    <div class="word-display" id="wordDisplay"></div>
 
-<section class="game-info">
+<!-- TRAIN RAILWAY SCENE -->
+<section class="railway-scene">
 
-    <h2>🚂 Guess the Secret Word!</h2>
-
-    <div class="question-box">
-        <h3>💡 Your Question</h3>
-        <p id="hint">Your clue will appear here!</p>
+    <div class="night-sky">
+        <div class="moon"></div>
+        <div class="mountain mountain-one"></div>
+        <div class="mountain mountain-two"></div>
+        <div class="trees">🌲 🌲 🌲</div>
     </div>
 
-    <div class="answer-box">
-        <h3>Your Answer</h3>
-        <div id="word" class="word">
-            _ _ _ _ _
+    <!-- Tunnel at the end -->
+    <div class="tunnel">
+        <div class="tunnel-entrance">
+            <span>TUNNEL</span>
+            <div class="tunnel-light"></div>
         </div>
     </div>
 
-    <div class="timer-box">
-        ⏱️ TIME REMAINING
-        <div id="timer">02:00</div>
+    <!-- Railway tracks -->
+    <div class="railway-track">
+        <div class="track-sleepers"></div>
+        <div class="track-rail rail-one"></div>
+        <div class="track-rail rail-two"></div>
     </div>
 
-    <p id="mistakes">Wrong guesses: 0</p>
+    <!-- Train -->
+    <div class="train-container" id="train-container">
 
-    <h3>Choose a Letter</h3>
-    <div id="keyboard" class="keyboard"></div>
+        <svg viewBox="0 0 620 170" class="train-svg">
 
-    <h2 id="message">Let's Play!</h2>
+            <defs>
+                <linearGradient id="trainRed" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff5555"/>
+                    <stop offset="100%" stop-color="#a90018"/>
+                </linearGradient>
+            </defs>
 
-    <button id="newGame">NEW GAME</button>
-    <button id="muteButton">🔊 SOUND ON</button>
+            <!-- Passenger coaches -->
+            <g>
+                <rect x="240" y="42" width="370" height="88"
+                      rx="8" fill="url(#trainRed)" stroke="#4c1018" stroke-width="4"/>
+
+                <path d="M240 75 H610" stroke="#eeeeee" stroke-width="7"/>
+
+                <g fill="#ffe5a0" stroke="#3b1720" stroke-width="3">
+                    <rect x="260" y="53" width="40" height="28" rx="3"/>
+                    <rect x="315" y="53" width="40" height="28" rx="3"/>
+                    <rect x="370" y="53" width="40" height="28" rx="3"/>
+                    <rect x="425" y="53" width="40" height="28" rx="3"/>
+                    <rect x="480" y="53" width="40" height="28" rx="3"/>
+                    <rect x="535" y="53" width="40" height="28" rx="3"/>
+                </g>
+            </g>
+
+            <!-- Locomotive -->
+            <path d="M35 50 Q45 20 90 20 H225 Q245 20 250 55 V130 H25 V85Z"
+                  fill="url(#trainRed)" stroke="#4c1018" stroke-width="4"/>
+
+            <!-- Driver windows -->
+            <rect x="65" y="32" width="65" height="42"
+                  fill="#9fd4ed" stroke="#222" stroke-width="5"/>
+
+            <rect x="140" y="32" width="65" height="42"
+                  fill="#9fd4ed" stroke="#222" stroke-width="5"/>
+
+            <!-- White front stripe -->
+            <path d="M30 82 H245 V100 H30Z" fill="#f4eeee"/>
+
+            <!-- Headlights -->
+            <circle cx="30" cy="112" r="10" fill="#fff3a0"/>
+            <circle cx="65" cy="112" r="10" fill="#fff3a0"/>
+
+            <!-- Wheels -->
+            <g fill="#17202b" stroke="#aab2bb" stroke-width="5">
+                <circle cx="75" cy="133" r="17"/>
+                <circle cx="145" cy="133" r="17"/>
+                <circle cx="225" cy="133" r="17"/>
+                <circle cx="300" cy="133" r="14"/>
+                <circle cx="390" cy="133" r="14"/>
+                <circle cx="490" cy="133" r="14"/>
+                <circle cx="580" cy="133" r="14"/>
+            </g>
+
+            <path d="M15 150 H610" stroke="#202a36" stroke-width="8"/>
+
+        </svg>
+
+    </div>
 
 </section>
+
 
 
 

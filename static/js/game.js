@@ -200,3 +200,31 @@ document.addEventListener("keydown", event => {
 });
 
 startGame();
+
+// TRAIN MOVEMENT
+function updateTrainPosition() {
+
+    const train = document.getElementById("train-container");
+
+    // Prevent null style error
+    if (!train) {
+        console.warn("Train element not found!");
+        return;
+    }
+
+    const timerProgress = 1 - (timeLeft / 120);
+    const mistakeProgress = wrong / 6;
+
+    const progress = Math.max(
+        timerProgress,
+        mistakeProgress
+    );
+
+    // Train moves from left to near tunnel
+    const maxMovement = window.innerWidth <= 600 ? 10 : 25;
+
+    const position = 2 + (progress * maxMovement);
+
+    train.style.left = position + "%";
+}
+
